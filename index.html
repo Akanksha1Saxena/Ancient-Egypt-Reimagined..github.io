@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancient Egypt: Reimagined — Akanksha Saxena</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --obsidian: #1A1209;
+      --deep: #0e0b05;
+      --copper: #B87333;
+      --ochre: #C2955A;
+      --teal: #2A5C6A;
+      --cream: #F5E6C8;
+      --muted: #5A4020;
+      --faint: #2A1F0E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      background: linear-gradient(to bottom, rgba(14,11,5,0.95), transparent);
+    }
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 400;
+      color: var(--cream); letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a {
+      font-size: 11px; color: var(--muted);
+      text-decoration: none; letter-spacing: 0.15em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--copper); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 60px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(184,115,51,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(42,92,106,0.06) 0%, transparent 60%),
+        var(--deep);
+    }
+    .hero-line {
+      position: absolute; top: 0; left: 60px; right: 60px;
+      height: 1px; background: var(--copper); opacity: 0.4;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero-tag {
+      font-size: 10px; letter-spacing: 0.2em; color: var(--copper);
+      text-transform: uppercase; margin-bottom: 28px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .hero-tag::before {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--copper);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 8vw, 110px);
+      font-weight: 300; line-height: 1.0;
+      color: var(--cream); margin-bottom: 32px;
+    }
+    .hero-title em { font-style: italic; color: var(--ochre); }
+    .hero-desc {
+      font-size: 15px; color: var(--ochre); line-height: 1.8;
+      max-width: 520px; margin-bottom: 48px;
+    }
+    .hero-meta { display: flex; gap: 48px; }
+    .meta-item { }
+    .meta-label {
+      font-size: 9px; letter-spacing: 0.2em; color: var(--muted);
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .meta-value { font-size: 13px; color: var(--cream); }
+
+    /* ─── SECTION ─── */
+    .section { padding: 120px 60px; }
+    .section-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; margin-bottom: 64px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--faint);
+    }
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; color: var(--copper); letter-spacing: 0.1em;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px; font-weight: 300; color: var(--cream);
+    }
+    .section-sub {
+      font-size: 11px; color: var(--muted); letter-spacing: 0.15em;
+      text-transform: uppercase; padding-top: 8px;
+    }
+
+    /* ─── PANELS ─── */
+    .panels-grid { display: flex; flex-direction: column; gap: 4px; }
+    .panel-wrap {
+      position: relative; overflow: hidden;
+      cursor: pointer; border-radius: 4px;
+    }
+    .panel-wrap img {
+      width: 100%; display: block;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .panel-wrap:hover img { transform: scale(1.01); }
+    .panel-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 32px 40px 24px;
+      background: linear-gradient(to top, rgba(14,11,5,0.85), transparent);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; justify-content: space-between;
+    }
+    .panel-wrap:hover .panel-label { opacity: 1; }
+    .panel-label-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 300; color: var(--cream);
+    }
+    .panel-label-num {
+      font-size: 10px; color: var(--copper); letter-spacing: 0.15em;
+    }
+
+    /* ─── TWO COLUMN ─── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .one-col { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 4px; }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: start;
+    }
+    .about-text {
+      font-size: 15px; color: var(--ochre); line-height: 1.9;
+    }
+    .about-text p + p { margin-top: 20px; }
+    .about-details { display: flex; flex-direction: column; gap: 0; }
+    .detail-row {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 18px 0; border-bottom: 1px solid var(--faint);
+    }
+    .detail-label {
+      font-size: 10px; color: var(--muted); letter-spacing: 0.15em;
+      text-transform: uppercase; padding-top: 2px;
+    }
+    .detail-value { font-size: 13px; color: var(--cream); text-align: right; max-width: 200px; }
+
+    /* ─── DELIVERABLES ─── */
+    .deliverables {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      margin-top: 4px;
+    }
+    .deliverable {
+      background: var(--obsidian); padding: 36px 32px;
+      border: 1px solid var(--faint);
+    }
+    .deliverable-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px; color: var(--copper); opacity: 0.4;
+      line-height: 1; margin-bottom: 16px;
+    }
+    .deliverable-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; color: var(--cream); margin-bottom: 10px;
+    }
+    .deliverable-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+    /* ─── CTA ─── */
+    .cta {
+      padding: 100px 60px;
+      border-top: 1px solid var(--faint);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cta-left { }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px; font-weight: 300; color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .cta-sub { font-size: 13px; color: var(--muted); }
+    .cta-links { display: flex; flex-direction: column; gap: 16px; align-items: flex-end; }
+    .cta-link {
+      display: flex; align-items: center; gap: 16px;
+      text-decoration: none; color: var(--ochre);
+      font-size: 13px; letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .cta-link:hover { color: var(--cream); }
+    .cta-link::after {
+      content: '→'; font-size: 16px; color: var(--copper);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--faint);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px; color: var(--muted);
+    }
+    .footer-note { font-size: 11px; color: var(--faint); letter-spacing: 0.1em; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content > * {
+      opacity: 0; animation: fadeUp 0.8s ease forwards;
+    }
+    .hero-tag { animation-delay: 0.2s; }
+    .hero-title { animation-delay: 0.4s; }
+    .hero-desc { animation-delay: 0.55s; }
+    .hero-meta { animation-delay: 0.7s; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 0 24px 60px; }
+      .section { padding: 80px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .two-col { grid-template-columns: 1fr; }
+      .deliverables { grid-template-columns: 1fr; }
+      .cta { flex-direction: column; gap: 40px; padding: 60px 24px; }
+      .cta-links { align-items: flex-start; }
+      footer { padding: 24px; flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-name">Akanksha Saxena</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="https://www.linkedin.com/in/akanksha-saxena9620" target="_blank">LinkedIn</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Environmental Graphic Design — Exhibit Concept</div>
+      <h1 class="hero-title">Ancient Egypt:<br><em>Reimagined</em></h1>
+      <p class="hero-desc">A complete visual identity system for a fictional museum exhibit — three themed wall panels, visitor wayfinding signage, and an exhibition floor plan.</p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <div class="meta-label">Discipline</div>
+          <div class="meta-value">Environmental Design</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Tools</div>
+          <div class="meta-value">Figma / Penpot / SVG</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Year</div>
+          <div class="meta-value">2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANELS -->
+  <section class="section" id="work">
+    <div class="section-header">
+      <div>
+        <div class="section-num">01 / 03</div>
+        <h2 class="section-title">Exhibit Wall Panels</h2>
+      </div>
+      <div class="section-sub">Three themed zones</div>
+    </div>
+    <div class="panels-grid">
+      <div class="panel-wrap">
+        <img src="panel-01-gods.svg" alt="Gods Among Us — Exhibit Panel 01">
+        <div class="panel-label">
+          <div class="panel-label-name">Gods Among Us</div>
+          <div class="panel-label-num">Zone 01</div>
+        </div>
+      </div>
+      <div class="panel-wrap">
+        <img src="panel-02-afterlife.svg" alt="Architects of the Afterlife — Exhibit Panel 02">
+        <div class="panel-label">
+          <div class="panel-label-name">Architects of the Afterlife</div>
+          <div class="panel-label-num">Zone 02</div>
+        </div>
+      </div>
+      <div class="panel-wrap">
+        <img src="panel-03-everyday.svg" alt="Everyday Egypt — Exhibit Panel 03">
+        <div class="panel-label">
+          <div class="panel-label-name">Everyday Egypt</div>
+          <div class="panel-label-num">Zone 03</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOOR MAP + WAYFINDING -->
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-num">02 / 03</div>
+        <h2 class="section-title">Spatial Systems</h2>
+      </div>
+      <div class="section-sub">Wayfinding & floor plan</div>
+    </div>
+    <div class="two-col">
+      <div class="panel-wrap">
+        <img src="floormap.svg" alt="Exhibition Floor Plan">
+        <div class="panel-label">
+          <div class="panel-label-name">Exhibition Floor Plan</div>
+          <div class="panel-label-num">Level 2</div>
+        </div>
+      </div>
+      <div class="panel-wrap">
+        <img src="wayfinding.svg" alt="Wayfinding Signage System">
+        <div class="panel-label">
+          <div class="panel-label-name">Wayfinding System</div>
+          <div class="panel-label-num">Signage</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT THE PROJECT -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <div>
+        <div class="section-num">03 / 03</div>
+        <h2 class="section-title">About the Project</h2>
+      </div>
+      <div class="section-sub">Process & intent</div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>This project explores how environmental graphic design can transform a physical space into a narrative experience. The brief was to create a complete visual system for a fictional museum exhibit — one that feels cinematic and modern rather than academic or touristy.</p>
+        <p>The visual language draws on Egyptian symbolism — hieroglyphic geometry, the contrast of gold against obsidian, the weight of stone — reinterpreted through a contemporary lens. Every element, from the panel typography to the wayfinding signage, is part of a single coherent system.</p>
+        <p>The three exhibit zones move visitors from the mythological to the architectural to the human — a deliberate narrative arc designed to create emotional depth alongside historical context.</p>
+      </div>
+      <div class="about-details">
+        <div class="detail-row">
+          <div class="detail-label">Color palette</div>
+          <div class="detail-value">Deep obsidian, copper gold, sand ochre, Nile teal, papyrus cream</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Typography</div>
+          <div class="detail-value">Cormorant Garamond (display) · Inter (body)</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Deliverables</div>
+          <div class="detail-value">3 wall panels, floor plan, wayfinding system</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Exhibit zones</div>
+          <div class="detail-value">Gods Among Us · Architects of the Afterlife · Everyday Egypt</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Format</div>
+          <div class="detail-value">1920 × 1080px per panel · Scalable SVG</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deliverables grid -->
+    <div class="deliverables">
+      <div class="deliverable">
+        <div class="deliverable-num">01</div>
+        <div class="deliverable-name">Gods Among Us</div>
+        <div class="deliverable-desc">Pantheon gallery. Explores how Egyptian gods were embedded in everyday life, not worshipped from a distance.</div>
+      </div>
+      <div class="deliverable">
+        <div class="deliverable-num">02</div>
+        <div class="deliverable-name">Architects of the Afterlife</div>
+        <div class="deliverable-desc">Monument hall. The engineering, ritual, and obsession behind the pyramids and burial architecture.</div>
+      </div>
+      <div class="deliverable">
+        <div class="deliverable-num">03</div>
+        <div class="deliverable-name">Everyday Egypt</div>
+        <div class="deliverable-desc">Daily life wing. The farmers, scribes, and merchants whose work kept a 3,000-year empire running.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-left">
+      <div class="cta-title">Let's work together</div>
+      <div class="cta-sub">Open to design internships — DC, Maryland, Northern Virginia</div>
+    </div>
+    <div class="cta-links">
+      <a href="mailto:asaxena8@gmu.edu" class="cta-link">asaxena8@gmu.edu</a>
+      <a href="https://www.linkedin.com/in/akanksha-saxena9620" target="_blank" class="cta-link">LinkedIn</a>
+      <a href="https://akanksha1saxena.github.io/Design.github.io/" target="_blank" class="cta-link">Full Portfolio</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Akanksha Saxena — Environmental Design Concept, 2026</div>
+    <div class="footer-note">Ancient Egypt: Reimagined</div>
+  </footer>
+
+</body>
+</html>
