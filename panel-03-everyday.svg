@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="#1A1209"/>
+
+  <!-- Top gold line -->
+  <rect x="80" y="80" width="1760" height="1" fill="#B87333"/>
+
+  <!-- Section number -->
+  <text x="80" y="138" font-family="Georgia, serif" font-size="18" fill="#B87333" letter-spacing="3">03 / 03</text>
+
+  <!-- Main title -->
+  <text x="80" y="280" font-family="Georgia, serif" font-size="96" font-weight="300" fill="#F5E6C8">Everyday</text>
+  <text x="80" y="390" font-family="Georgia, serif" font-size="96" font-weight="300" fill="#F5E6C8">Egypt</text>
+
+  <!-- Gold divider -->
+  <rect x="80" y="430" width="40" height="1" fill="#C2955A"/>
+
+  <!-- Body text -->
+  <text x="80" y="468" font-family="Arial, sans-serif" font-size="16" font-weight="300" fill="#C2955A">Behind the pharaohs were farmers, scribes, merchants, and mothers.</text>
+  <text x="80" y="494" font-family="Arial, sans-serif" font-size="16" font-weight="300" fill="#C2955A">Discover the ordinary lives that kept an extraordinary empire running —</text>
+  <text x="80" y="520" font-family="Arial, sans-serif" font-size="16" font-weight="300" fill="#C2955A">the daily rhythms, the markets, the meals, the laughter.</text>
+
+  <!-- Zone tag -->
+  <text x="1600" y="138" font-family="Arial, sans-serif" font-size="10" fill="#3A2510" letter-spacing="2">ZONE 03</text>
+
+  <!-- Decorative box -->
+  <rect x="1560" y="160" width="280" height="340" fill="none" stroke="#3A2510" stroke-width="0.5" rx="4"/>
+
+  <!-- Bar chart illustration (population/growth) -->
+  <rect x="1604" y="310" width="30" height="40" fill="none" stroke="#B87333" stroke-width="0.5"/>
+  <rect x="1644" y="280" width="30" height="70" fill="none" stroke="#B87333" stroke-width="0.5"/>
+  <rect x="1684" y="250" width="30" height="100" fill="none" stroke="#B87333" stroke-width="0.5"/>
+  <rect x="1724" y="220" width="30" height="130" fill="none" stroke="#B87333" stroke-width="0.5"/>
+  <rect x="1764" y="195" width="30" height="155" fill="none" stroke="#B87333" stroke-width="0.5"/>
+  <!-- Base line -->
+  <line x1="1594" y1="350" x2="1806" y2="350" stroke="#B87333" stroke-width="0.5"/>
+  <!-- Trend line -->
+  <path d="M1619 310 Q1659 280 1699 250 Q1739 220 1779 195" fill="none" stroke="#C2955A" stroke-width="0.5" stroke-dasharray="2,2"/>
+
+  <!-- Three glyph boxes -->
+  <rect x="1604" y="390" width="64" height="80" fill="none" stroke="#3A2510" stroke-width="0.5" rx="2"/>
+  <rect x="1686" y="390" width="64" height="80" fill="none" stroke="#3A2510" stroke-width="0.5" rx="2"/>
+  <rect x="1768" y="390" width="64" height="80" fill="none" stroke="#3A2510" stroke-width="0.5" rx="2"/>
+
+  <!-- Glyph 1 - person figure -->
+  <circle cx="1636" cy="412" r="6" fill="none" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1636" y1="418" x2="1636" y2="442" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1622" y1="428" x2="1650" y2="428" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1636" y1="442" x2="1624" y2="458" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1636" y1="442" x2="1648" y2="458" stroke="#B87333" stroke-width="0.5"/>
+
+  <!-- Glyph 2 - pot/vessel -->
+  <path d="M1704 415 Q1700 408 1718 408 Q1736 408 1732 415 Q1740 430 1732 448 Q1718 455 1704 448 Q1696 430 1704 415Z" fill="none" stroke="#B87333" stroke-width="0.5"/>
+
+  <!-- Glyph 3 - wheat/grain -->
+  <line x1="1800" y1="458" x2="1800" y2="408" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1800" y1="415" x2="1788" y2="408" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1800" y1="415" x2="1812" y2="408" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1800" y1="425" x2="1788" y2="418" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1800" y1="425" x2="1812" y2="418" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1800" y1="435" x2="1788" y2="428" stroke="#B87333" stroke-width="0.5"/>
+  <line x1="1800" y1="435" x2="1812" y2="428" stroke="#B87333" stroke-width="0.5"/>
+
+  <!-- Footer line -->
+  <rect x="80" y="970" width="1760" height="1" fill="#2A1F0E"/>
+
+  <!-- Footer text left -->
+  <text x="80" y="992" font-family="Arial, sans-serif" font-size="10" fill="#3A2510" letter-spacing="2">ANCIENT EGYPT: REIMAGINED</text>
+
+  <!-- Footer dots -->
+  <circle cx="940" cy="988" r="4" fill="#2A1F0E"/>
+  <circle cx="960" cy="988" r="4" fill="#2A1F0E"/>
+  <circle cx="980" cy="988" r="4" fill="#B87333"/>
+
+  <!-- Footer text right -->
+  <text x="1760" y="992" font-family="Arial, sans-serif" font-size="10" fill="#3A2510" letter-spacing="2" text-anchor="end">NATIONAL MUSEUM OF HISTORY</text>
+</svg>
